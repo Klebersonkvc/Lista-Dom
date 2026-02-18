@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício de Manipulação do DOM</title>
+</head>
+<body>
+
+    <h2>Lista de Frutas (criada automaticamente)</h2>
+    <ul>
+        <li>banana</li>
+        <li>maça</li>
+        <li>uva</li>
+        <li>pera</li>
+        <li>melancia</li>
+    </ul>
+
+    <hr> 
+    <h2 id="titulo-vegetais">Lista de Vegetais (crie aqui)</h2>
+
+    <input type="text" id="novoVegetal" placeholder="Digite um vegetal">
+    <button id="btnAdicionar">Adicionar</button>
+
+    <script>
+        // Array de vegetais
+        let vegetais = ["Cebola", "Tomate", "Pimentão", "Coentro"];
+
+        // Criar lista <ul>
+        let listaVegetais = document.createElement("ul");
+
+        // Preencher a lista com os itens
+        function atualizarLista() {
+            listaVegetais.innerHTML = ""; // limpar a lista antes de atualizar
+        for (let i = 0; i < vegetais.length; i++) {
+            let item = document.createElement("li");
+            item.textContent = vegetais[i];
+            listaVegetais.appendChild(item);
+        }
+    }
+        atualizarLista();
+
+        let body = document.body;
+        body.appendChild(listaVegetais); // <- linha adicionada
+
+       
+        // capitura input e botão
+        let input = document.getElementById("novoVegetal");
+        let botao = document.getElementById("btnAdicionar");
+
+        // Adicionar vegetal ao clicar no botão
+        botao.addEventListener("click", function() {
+            let novo = input.value.trim();
+            if (novo !== "") {
+                vegetais.push(novo); // adiciona no array
+                atualizarLista(); // atualiza a lista exibida
+                input.value= ""; // limpa o campo de input
+                input.focus(); // volta o cursor para o campo de input
+            }
+        });
+    </script>
+</body>
+</html>

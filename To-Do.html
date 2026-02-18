@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do App</title>
+</head>
+<body>
+    <h1>To-do App</h1>
+
+    <h2>To-Do App — Step 1 (DOM básico).</h2>
+
+    <input type="text" id="tarefaInput" placeholder="Tarefa">
+    <button id="btnAdicionar">Adicionar</button>
+   
+    <ul id="listaTarefa"></ul>
+
+    <script>
+    // pegando os elementos e guardando em variáriaveis
+    let tarefaInput = document.getElementById("tarefaInput");
+    let btnAdicionar = document.getElementById("btnAdicionar");
+    let listaTarefa = document.getElementById("listaTarefa");
+
+     btnAdicionar.addEventListener("click", function() {
+      // pega o valor digitado e remove espaços extras
+     let novo = tarefaInput.value.trim();
+
+     // só adicionar se não estiver vazio
+     if (novo !== "") {
+      // cria um novo item da lista
+      let item = document.createElement("li");
+      item.textContent = novo;
+
+      // adiciona o item na lista
+      listaTarefa.appendChild(item);
+
+      // adiciona a funcionalidade de remover o item quando clicado
+      item.addEventListener("click", function(){
+        item.remove();
+      });
+
+      // limpa o input e coloca o cursor de volta
+      tarefaInput.value = "";
+      tarefaInput.focus();
+      
+     }
+ // aqui dentro você vai poder trabalhar com input, lista, etc.
+     });
+
+    </script>
+
+</body>
+</html>
